@@ -1,0 +1,46 @@
+"""
+Binary Tree Level Order Traversal
+LeetCode 102 — https://leetcode.com/problems/binary-tree-level-order-traversal/
+
+Input:  [3, 9, 20, None, None, 15, 7]
+Output: [[3], [9, 20], [15, 7]]
+
+Time: O(n), Space: O(w)
+"""
+
+from collections import deque
+
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+
+def list_to_tree(vals):
+    if not vals or vals[0] is None: return None
+    root = TreeNode(vals[0]); q = deque([root]); i = 1
+    while q and i < len(vals):
+        node = q.popleft()
+        if i < len(vals) and vals[i] is not None:
+            node.left = TreeNode(vals[i]); q.append(node.left)
+        i += 1
+        if i < len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i]); q.append(node.right)
+        i += 1
+    return root
+
+def level_order(root):
+    if not root: return []
+    result, q = [], deque([root])
+    while q:
+        level = []
+        for _ in range(len(q)):
+            node = q.popleft()
+            level.append(node.val)
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+        result.append(level)
+    return result
+
+print("--- Level Order Traversal ---")
+print(level_order(list_to_tree([3, 9, 20, None, None, 15, 7])))  # [[3],[9,20],[15,7]]
+print(level_order(list_to_tree([1])))   # [[1]]
+print(level_order(list_to_tree([])))    # []
