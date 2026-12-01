@@ -1,6 +1,6 @@
 # ⚡ Core Patterns Revision — XOR & Bit Masking Cheatsheet
 
-> **Next-Day Prep**: Designed for rapid 5-minute active recall before diving into Applied Usage (`03_Usage`). Covers the core problem-solving patterns from `02_Patterns`: [`01_XOR_Pattern`](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/03_Bit_Manipulation/02_Patterns/01_XOR_Pattern/00_pattern_explanation.md) and [`02_Bit_Masking`](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/03_Bit_Manipulation/02_Patterns/02_Bit_Masking/00_pattern_explanation.md).
+> **Next-Day Prep**: Designed for rapid 5-minute active recall before diving into Applied Usage (`03_Usage`). Covers the core problem-solving patterns from `02_Patterns`: [`01_XOR_Pattern`](../02_Patterns/01_XOR_Pattern/00_pattern_explanation.md) and [`02_Bit_Masking`](../02_Patterns/02_Bit_Masking/00_pattern_explanation.md).
 
 ---
 

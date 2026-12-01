@@ -676,7 +676,7 @@ def is_palindrome(s):
 ---
 
 ### Next Advanced Topics in this Module:
-- [08_Recurrence_Relations_&_Master_Theorem.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/08_Recurrence_Relations_&_Master_Theorem.md) ⚡
-- [09_Linear_Recurrences_&_Fibonacci.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/09_Linear_Recurrences_&_Fibonacci.md) 🔢
-- [10_Recursion_Space_&_NP_Completeness.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/10_Recursion_Space_&_NP_Completeness.md) 🌐
+- [08_Recurrence_Relations_&_Master_Theorem.md](08_Recurrence_Relations_&_Master_Theorem.md) ⚡
+- [09_Linear_Recurrences_&_Fibonacci.md](09_Linear_Recurrences_&_Fibonacci.md) 🔢
+- [10_Recursion_Space_&_NP_Completeness.md](10_Recursion_Space_&_NP_Completeness.md) 🌐
 

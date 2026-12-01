@@ -346,5 +346,5 @@ $$T(n) \le T\left(\frac{n}{5}\right) + T\left(\frac{7n}{10}\right) + cn$$
 
 1. **Equal Subproblems ($T(n) = aT(n/b) + f(n)$):** Pehle **Master Theorem** check karo.
 2. **Unequal Subproblems ($T(n/5) + T(7n/10)$) ya $\log$ gap ($n/\log n$):** Direct **Akra-Bazzi Method** lagao!
-3. **Subtraction Recurrence ($T(n-1) + f(n)$):** Use **Decreasing Recurrences Theorem** or **Characteristic Equations** ([09_Linear_Recurrences_&_Fibonacci.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/09_Linear_Recurrences_&_Fibonacci.md)).
+3. **Subtraction Recurrence ($T(n-1) + f(n)$):** Use **Decreasing Recurrences Theorem** or **Characteristic Equations** ([09_Linear_Recurrences_&_Fibonacci.md](09_Linear_Recurrences_&_Fibonacci.md)).
 4. **Induction Proof zaroori ho:** Use **Substitution Method** with the subtraction trick ($cn - d$).

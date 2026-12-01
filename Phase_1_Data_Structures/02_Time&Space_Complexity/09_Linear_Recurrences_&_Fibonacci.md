@@ -222,7 +222,7 @@ $$\text{Time Complexity: } \mathbf{\Theta(3^n)}$$
 
 ## Summary Checklist for Linear Recurrences
 
-1. **Agar Divide & Conquer hai ($n/b$):** Use Master Theorem or Akra-Bazzi ([08_Recurrence_Relations_&_Master_Theorem.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/08_Recurrence_Relations_&_Master_Theorem.md)).
+1. **Agar Divide & Conquer hai ($n/b$):** Use Master Theorem or Akra-Bazzi ([08_Recurrence_Relations_&_Master_Theorem.md](08_Recurrence_Relations_&_Master_Theorem.md)).
 2. **Agar subtraction hai ($n-1, n-2$):** Use Characteristic Equation method.
 3. **Fibonacci time complexity:** Exactly $\Theta(1.618^n)$, loosely $O(2^n)$.
 4. **Fibonacci closed form:** Binet's Formula allows calculating in $O(1)$ or $O(\log n)$ without recursion.

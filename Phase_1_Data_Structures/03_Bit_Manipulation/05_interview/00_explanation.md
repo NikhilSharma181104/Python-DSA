@@ -102,5 +102,5 @@ For `num = 11`, binary string is `'1011'` ($L = 4$). There are $2^4 = 16$ subset
 
 | File | Content |
 |---|---|
-| [`01_binary_powerset_target.py`](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/03_Bit_Manipulation/05_interview/01_binary_powerset_target.py) | Full solution with doctests and interactive trace table |
+| [`01_binary_powerset_target.py`](01_binary_powerset_target.py) | Full solution with doctests and interactive trace table |
 

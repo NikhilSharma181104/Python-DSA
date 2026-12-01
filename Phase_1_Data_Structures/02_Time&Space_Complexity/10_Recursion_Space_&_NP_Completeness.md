@@ -160,13 +160,13 @@ Jab aapko real-world mein coding problem mile:
 
 Ab aapka **Time & Space Complexity** module complete ho chuka hai!
 
-- [01_What_is_Complexity.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/01_What_is_Complexity.md) $\to$ Basics & Operations count
-- [02_Asymptotic_Notations.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/02_Asymptotic_Notations.md) $\to$ Big-O, Omega, Theta, Little-o, Little-omega
-- [03_Big_O_Notation.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/03_Big_O_Notation.md) $\to$ Growth hierarchy & Dominance
-- [04_Best_Average_Worst_Case.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/04_Best_Average_Worst_Case.md) $\to$ Scenario analysis
-- [05_Calculating_Time_Complexity.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/05_Calculating_Time_Complexity.md) $\to$ Iterative loops & shortcuts
-- [06_Space_Complexity.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/06_Space_Complexity.md) $\to$ Memory & In-place algorithms
-- [07_Practice_Problems.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/07_Practice_Problems.md) $\to$ 22 Graded problems
-- [08_Recurrence_Relations_&_Master_Theorem.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/08_Recurrence_Relations_&_Master_Theorem.md) $\to$ Divide & Conquer, Master Theorem, Akra-Bazzi
-- [09_Linear_Recurrences_&_Fibonacci.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/09_Linear_Recurrences_&_Fibonacci.md) $\to$ Characteristic Equations, Binet's formula, Golden ratio $\Theta(1.618^n)$
-- [10_Recursion_Space_&_NP_Completeness.md](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/02_Time&Space_Complexity/10_Recursion_Space_&_NP_Completeness.md) $\to$ Call stack height, P, NP, NP-Complete
+- [01_What_is_Complexity.md](01_What_is_Complexity.md) $\to$ Basics & Operations count
+- [02_Asymptotic_Notations.md](02_Asymptotic_Notations.md) $\to$ Big-O, Omega, Theta, Little-o, Little-omega
+- [03_Big_O_Notation.md](03_Big_O_Notation.md) $\to$ Growth hierarchy & Dominance
+- [04_Best_Average_Worst_Case.md](04_Best_Average_Worst_Case.md) $\to$ Scenario analysis
+- [05_Calculating_Time_Complexity.md](05_Calculating_Time_Complexity.md) $\to$ Iterative loops & shortcuts
+- [06_Space_Complexity.md](06_Space_Complexity.md) $\to$ Memory & In-place algorithms
+- [07_Practice_Problems.md](07_Practice_Problems.md) $\to$ 22 Graded problems
+- [08_Recurrence_Relations_&_Master_Theorem.md](08_Recurrence_Relations_&_Master_Theorem.md) $\to$ Divide & Conquer, Master Theorem, Akra-Bazzi
+- [09_Linear_Recurrences_&_Fibonacci.md](09_Linear_Recurrences_&_Fibonacci.md) $\to$ Characteristic Equations, Binet's formula, Golden ratio $\Theta(1.618^n)$
+- [10_Recursion_Space_&_NP_Completeness.md](10_Recursion_Space_&_NP_Completeness.md) $\to$ Call stack height, P, NP, NP-Complete

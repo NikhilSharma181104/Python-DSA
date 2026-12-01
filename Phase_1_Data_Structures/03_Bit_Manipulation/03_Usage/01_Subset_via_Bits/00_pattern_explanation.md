@@ -130,10 +130,10 @@ for i in range(n):
 
 | # | Problem | Difficulty | Key Concept | Local Solution File |
 |---|---|---|---|---|
-| 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | Power set enumeration | [`03_subsets.py`](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/03_Bit_Manipulation/04_Problems/02_Medium/03_subsets.py) |
-| 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Medium | Sorting & tuple deduplication | [`01_subset_enumeration.py`](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/03_Bit_Manipulation/03_Usage/01_Subset_via_Bits/01_subset_enumeration.py#L158-L178) |
-| 1863 | [Sum of All Subset XOR Totals](https://leetcode.com/problems/sum-of-all-subset-xor-totals/) | Easy | Bit contribution shortcut | [`01_subset_enumeration.py`](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/03_Bit_Manipulation/03_Usage/01_Subset_via_Bits/01_subset_enumeration.py#L180-L216) |
-| 2044 | [Count Number of Maximum Bitwise-OR Subsets](https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/) | Medium | Array OR maximum matching | [`01_subset_enumeration.py`](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/03_Bit_Manipulation/03_Usage/01_Subset_via_Bits/01_subset_enumeration.py#L218-L246) |
+| 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | Power set enumeration | [`03_subsets.py`](../../04_Problems/02_Medium/03_subsets.py) |
+| 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Medium | Sorting & tuple deduplication | [`01_subset_enumeration.py`](01_subset_enumeration.py#L158-L178) |
+| 1863 | [Sum of All Subset XOR Totals](https://leetcode.com/problems/sum-of-all-subset-xor-totals/) | Easy | Bit contribution shortcut | [`01_subset_enumeration.py`](01_subset_enumeration.py#L180-L216) |
+| 2044 | [Count Number of Maximum Bitwise-OR Subsets](https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/) | Medium | Array OR maximum matching | [`01_subset_enumeration.py`](01_subset_enumeration.py#L218-L246) |
 
 ---
 
@@ -141,4 +141,4 @@ for i in range(n):
 
 | File | Content |
 |---|---|
-| [`01_subset_enumeration.py`](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/03_Bit_Manipulation/03_Usage/01_Subset_via_Bits/01_subset_enumeration.py) | 4 core patterns, Gosper's Hack, LC 78, LC 90, LC 1863 (brute + fast), LC 2044, SOS DP |
+| [`01_subset_enumeration.py`](01_subset_enumeration.py) | 4 core patterns, Gosper's Hack, LC 78, LC 90, LC 1863 (brute + fast), LC 2044, SOS DP |
