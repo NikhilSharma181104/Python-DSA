@@ -11,10 +11,10 @@ ke liye designed. Arrays ke searching algorithms se alag hain.
 
 | File                  | Algorithm                               | Time        | Space  |
 | --------------------- | --------------------------------------- | ----------- | ------ |
-| `01_kmp_algorithm.py` | KMP — pattern matching with LPS table   | O(n+m)      | O(m)   |
-| `02_rabin_karp.py`    | Rabin-Karp — rolling hash pattern match | O(n+m) avg  | O(1)   |
-| `03_z_algorithm.py`   | Z-Algorithm — Z-array for pattern match | O(n+m)      | O(n+m) |
-| `04_boyer_moore.py`   | Boyer-Moore — right-to-left matching    | O(n/m) best | O(m)   |
+| [`Phase_2_Patterns/06_Strings/01_Algorithms/01_kmp_algorithm.py`](../../../Phase_2_Patterns/06_Strings/01_Algorithms/01_kmp_algorithm.py) | KMP — pattern matching with LPS table   | O(n+m)      | O(m)   |
+| [`Phase_2_Patterns/06_Strings/01_Algorithms/02_rabin_karp.py`](../../../Phase_2_Patterns/06_Strings/01_Algorithms/02_rabin_karp.py)    | Rabin-Karp — rolling hash pattern match | O(n+m) avg  | O(1)   |
+| [`Phase_2_Patterns/06_Strings/01_Algorithms/03_z_algorithm.py`](../../../Phase_2_Patterns/06_Strings/01_Algorithms/03_z_algorithm.py)   | Z-Algorithm — Z-array for pattern match | O(n+m)      | O(n+m) |
+| [`Phase_2_Patterns/06_Strings/01_Algorithms/04_boyer_moore.py`](../../../Phase_2_Patterns/06_Strings/01_Algorithms/04_boyer_moore.py)   | Boyer-Moore — right-to-left matching    | O(n/m) best | O(m)   |
 
 ---
 

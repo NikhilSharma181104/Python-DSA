@@ -10,10 +10,10 @@ Core named algorithms that every graph pattern builds on.
 | ---------------------- | ---------------- | --------------------------------------------- |
 | `01_bfs.py`            | BFS              | Level-order traversal using a queue           |
 | `02_dfs.py`            | DFS              | Depth-first traversal using recursion/stack   |
-| `03_dijkstra.py`       | Dijkstra's       | Shortest path, non-negative weights, min-heap |
-| `04_bellman_ford.py`   | Bellman-Ford     | Shortest path, handles negative weights       |
-| `05_floyd_warshall.py` | Floyd-Warshall   | All-pairs shortest path, O(V³)                |
-| `06_union_find.py`     | Union-Find (DSU) | Detect cycle, connected components, MST       |
+| [`Phase_2_Patterns/15_Graphs/01_Algorithms/01_dijkstra.py`](../../../Phase_2_Patterns/15_Graphs/01_Algorithms/01_dijkstra.py)       | Dijkstra's       | Shortest path, non-negative weights, min-heap |
+| [`Phase_2_Patterns/15_Graphs/01_Algorithms/02_bellman_ford.py`](../../../Phase_2_Patterns/15_Graphs/01_Algorithms/02_bellman_ford.py)   | Bellman-Ford     | Shortest path, handles negative weights       |
+| [`Phase_2_Patterns/15_Graphs/01_Algorithms/03_floyd_warshall.py`](../../../Phase_2_Patterns/15_Graphs/01_Algorithms/03_floyd_warshall.py) | Floyd-Warshall   | All-pairs shortest path, O(V³)                |
+| [`Phase_2_Patterns/15_Graphs/01_Algorithms/04_union_find.py`](../../../Phase_2_Patterns/15_Graphs/01_Algorithms/04_union_find.py)     | Union-Find (DSU) | Detect cycle, connected components, MST       |
 
 ---
 

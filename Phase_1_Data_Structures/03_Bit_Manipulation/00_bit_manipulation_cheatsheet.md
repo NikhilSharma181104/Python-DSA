@@ -459,7 +459,7 @@ flowchart TD
 | **Number of 1 Bits** | [LC 191](https://leetcode.com/problems/number-of-1-bits/) | $O(k)$ | $O(1)$ | `n &= n - 1` (Brian Kernighan) | [`02_number_of_1_bits.py`](04_Problems/01_Easy/02_number_of_1_bits.py) |
 | **Reverse Bits** | [LC 190](https://leetcode.com/problems/reverse-bits/) | $O(32) = O(1)$ | $O(1)$ | 32-cycle shift and OR | [`03_reverse_bits.py`](04_Problems/01_Easy/03_reverse_bits.py) |
 | **Power of Two** | [LC 231](https://leetcode.com/problems/power-of-two/) | $O(1)$ | $O(1)$ | `n > 0 and (n & (n - 1)) == 0` | [`04_power_of_two.py`](04_Problems/01_Easy/04_power_of_two.py) |
-| **Counting Bits** | [LC 338](https://leetcode.com/problems/counting-bits/) | $O(n)$ | $O(n)$ | `dp[i] = dp[i >> 1] + (i & 1)` | [`05_counting_bits.py`](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/03_Bit_Manipulation/04_Problems/01_Easy/05_counting_bits.py) |
+| **Counting Bits** | [LC 338](https://leetcode.com/problems/counting-bits/) | $O(n)$ | $O(n)$ | `dp[i] = dp[i >> 1] + (i & 1)` | [`05_counting_bits(DP).py`](04_Problems/01_Easy/05_counting_bits%28DP%29.py) |
 | **Power of Four** | [LC 342](https://leetcode.com/problems/power-of-four/) | $O(1)$ | $O(1)$ | Power of 2 & `(n & 0xAAAAAAAA) == 0` | [`01_bit_checks.py`](03_Usage/02_Bit_Checks/01_bit_checks.py#L94-L105) |
 | **Alternating Bits** | [LC 693](https://leetcode.com/problems/binary-number-with-alternating-bits/) | $O(1)$ | $O(1)$ | `x = n ^ (n >> 1); (x & (x+1)) == 0` | [`01_bit_checks.py`](03_Usage/02_Bit_Checks/01_bit_checks.py#L142-L155) |
 | **Single Number II** | [LC 137](https://leetcode.com/problems/single-number-ii/) | $O(32n) = O(n)$ | $O(1)$ | Bit counting modulo 3 | [`01_single_number_ii.py`](04_Problems/02_Medium/01_single_number_ii.py) |

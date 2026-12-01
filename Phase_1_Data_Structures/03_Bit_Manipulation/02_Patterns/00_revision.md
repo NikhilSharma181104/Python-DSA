@@ -1,6 +1,6 @@
 # ⚡ Bit Manipulation Fundamentals — Quick Revision Cheatsheet
 
-> **Next-Day Prep**: Designed for rapid 5-minute active recall before diving into Core Patterns (`XOR Pattern`, `Bit Masking`). Covers fundamentals from `01_Concept`: [`00_Bit_Basics.md`](file:///d:/Nikhil/Learning/03_Python%20+%20Backend/20_DSA/03_Bit_Manipulation/01_Concept/01_Basics/00_Bit_Basics.md).
+> **Next-Day Prep**: Designed for rapid 5-minute active recall before diving into Core Patterns (`XOR Pattern`, `Bit Masking`). Covers fundamentals from `01_Concept`: [`00_Bit_Basics.md`](../01_Concept/00_Bit_Basics.md).
 
 ---
 
