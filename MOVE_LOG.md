@@ -739,3 +739,14 @@
 - `18_Range_Structures/04_Problems/03_Hard/02_my_calendar_iii.py` -> `Phase_2_Patterns/18_Range_Structures/04_Problems/03_Hard/02_my_calendar_iii.py`
 - `18_Range_Structures/04_Problems/03_Hard/03_count_of_range_sum.py` -> `Phase_2_Patterns/18_Range_Structures/04_Problems/03_Hard/03_count_of_range_sum.py`
 - `18_Range_Structures/04_Problems/03_Hard/04_falling_squares.py` -> `Phase_2_Patterns/18_Range_Structures/04_Problems/03_Hard/04_falling_squares.py`
+
+## Part A — Pattern-Level Algorithm Moves (old path -> new path)
+
+- Phase_1_Data_Structures/06_Strings/02_Algorithms/01_kmp_algorithm.py -> Phase_2_Patterns/06_Strings/02_Algorithms/01_kmp_algorithm.py
+- Phase_1_Data_Structures/06_Strings/02_Algorithms/02_rabin_karp.py -> Phase_2_Patterns/06_Strings/02_Algorithms/02_rabin_karp.py
+- Phase_1_Data_Structures/06_Strings/02_Algorithms/03_z_algorithm.py -> Phase_2_Patterns/06_Strings/02_Algorithms/03_z_algorithm.py
+- Phase_1_Data_Structures/06_Strings/02_Algorithms/04_boyer_moore.py -> Phase_2_Patterns/06_Strings/02_Algorithms/04_boyer_moore.py
+- Phase_1_Data_Structures/15_Graphs/02_Algorithms/03_dijkstra.py -> Phase_2_Patterns/15_Graphs/02_Algorithms/03_dijkstra.py
+- Phase_1_Data_Structures/15_Graphs/02_Algorithms/04_bellman_ford.py -> Phase_2_Patterns/15_Graphs/02_Algorithms/04_bellman_ford.py
+- Phase_1_Data_Structures/15_Graphs/02_Algorithms/05_floyd_warshall.py -> Phase_2_Patterns/15_Graphs/02_Algorithms/05_floyd_warshall.py
+- Phase_1_Data_Structures/15_Graphs/02_Algorithms/06_union_find.py -> Phase_2_Patterns/15_Graphs/02_Algorithms/06_union_find.py
