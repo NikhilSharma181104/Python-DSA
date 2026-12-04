@@ -18,7 +18,7 @@ Think of it like a speed limit sign:
 
 Let's understand each one with real examples:
 
-### 1. O(1) - Constant Time ⚡
+### 1. o(1) - Constant Time ⚡
 **"Chahe input kitna bhi bada ho, time same rahega!"**
 
 ```python
@@ -39,14 +39,9 @@ def get_value(dictionary, key):
 Opening your phone's lock screen - same time whether you have 10 apps or 1000 apps!
 
 **Graph:**
-```
-Time
-  |
-  |__________ (Flat line - same time always)
-      Input Size (n)
-```
-
----
+<p align="center">
+  <img src="assets/o(1).png" width="600">
+</p>
 
 ### 2. O(log n) - Logarithmic Time 📉
 **"Input double ho, but steps sirf 1 badhenge!"**
@@ -74,6 +69,11 @@ def binary_search(arr, target):
 # Step 2: Check middle of right half (7) - Mil gaya!
 # Only 2 steps for 10 elements!
 ```
+
+**Graph:**
+<p align="center">
+  <img src="assets/logn.png" width="600">
+</p>
 
 **Real-world analogy:**
 Finding a word in dictionary:
@@ -118,18 +118,9 @@ def linear_search(arr, target):
 Checking attendance in class - har student ka naam bolna padega!
 
 **Graph:**
-```
-Time
-  |     /
-  |    /
-  |   /
-  |  /
-  | /
-  |/________
-      Input Size (n)
-```
-
----
+<p align="center">
+  <img src="assets/o(n).png" width="600">
+</p>
 
 ### 4. O(n log n) - Linearithmic Time 📊
 **"Linear se thoda zyada, but quadratic se bahut kam!"**
@@ -164,6 +155,12 @@ def merge(left, right):
     result.extend(right[j:])
     return result
 ```
+
+**Graph:**
+<p align="center">
+  <img src="assets/o(nlogn).png" width="600">
+</p>
+
 
 **Real-world analogy:**
 Organizing a deck of cards by repeatedly splitting and merging!
@@ -203,6 +200,12 @@ def find_pair_with_sum(arr, target):
     return None
 ```
 
+**Graph:**
+<p align="center">
+  <img src="assets/n^2.png" width="600">
+</p>
+
+
 **Real-world analogy:**
 Comparing every student with every other student in class for a project!
 
@@ -232,6 +235,12 @@ def fibonacci(n):
 # fib(3) fib(2) fib(2) fib(1)
 # ... and so on (bahut saare duplicate calls!)
 ```
+
+**Graph:**
+<p align="center">
+  <img src="assets/2^n.png" width="600">
+</p>
+
 
 **Real-world analogy:**
 Chain letter - har person 2 logo ko bhejta hai, wo 2-2 ko, exponential growth!
@@ -265,6 +274,11 @@ def permutations(arr):
 # n=10 → 3,628,800 permutations!
 ```
 
+**Graph:**
+<p align="center">
+  <img src="assets/n!.png" width="600">
+</p>
+
 **Real-world analogy:**
 Trying all possible seating arrangements for n people!
 
@@ -275,7 +289,7 @@ Trying all possible seating arrangements for n people!
 ```
 Fastest ⚡
   ↓
-O(1)        - Constant
+o(1)        - Constant
 O(log n)    - Logarithmic
 O(n)        - Linear
 O(n log n)  - Linearithmic
@@ -291,7 +305,7 @@ Slowest 🐌
 
 | Complexity | Operations | Example |
 |------------|-----------|---------|
-| O(1) | 1 | Array access |
+| o(1) | 1 | Array access |
 | O(log n) | 3-4 | Binary search |
 | O(n) | 10 | Linear search |
 | O(n log n) | 30-40 | Merge sort |
@@ -302,75 +316,17 @@ Slowest 🐌
 ## How to Read Big O?
 
 ```python
-# O(1) - "O of 1" or "Constant time"
+# o(1) - "O of 1" or "Constant time"
 # O(n) - "O of n" or "Linear time"
 # O(n²) - "O of n squared" or "Quadratic time"
 # O(log n) - "O of log n" or "Logarithmic time"
 ```
 
-## Rules for Calculating Big O
-
-### Rule 1: Drop Constants
-```python
-# O(2n) → O(n)
-# O(500) → O(1)
-# O(13n²) → O(n²)
-```
-
-### Rule 2: Drop Non-Dominant Terms
-```python
-# O(n² + n) → O(n²)  (n² dominates)
-# O(n + log n) → O(n)  (n dominates)
-# O(5*2ⁿ + 1000n¹⁰⁰) → O(2ⁿ)  (exponential dominates everything!)
-```
-
-### Rule 3: Different Inputs = Different Variables
-```python
-def process_two_arrays(arr1, arr2):
-    for item in arr1:  # O(a) where a = len(arr1)
-        print(item)
-    
-    for item in arr2:  # O(b) where b = len(arr2)
-        print(item)
-    
-    # Total: O(a + b), NOT O(n)!
-```
-
-## Practice Examples
-
-### Example 1: What's the complexity?
-```python
-def mystery_function(n):
-    for i in range(n):      # Loop 1: n times
-        print(i)
-    
-    for j in range(n):      # Loop 2: n times
-        print(j)
-```
-**Answer:** O(n + n) = O(2n) = O(n) ✅
-
-### Example 2: What's the complexity?
-```python
-def mystery_function_2(n):
-    for i in range(n):          # Outer: n times
-        for j in range(n):      # Inner: n times
-            print(i, j)
-```
-**Answer:** O(n × n) = O(n²) ✅
-
-### Example 3: What's the complexity?
-```python
-def mystery_function_3(n):
-    i = 1
-    while i < n:
-        print(i)
-        i = i * 2  # i doubles each time!
-```
-**Answer:** O(log n) ✅ (i: 1→2→4→8→16... log₂n steps)
-
 ## Summary
 
-- **O(1)** - Best! Constant time
+*(Step-by-step rules for dropping constants, dropping non-dominant terms, and handling multiple inputs are covered in [Calculating Time Complexity](05_Calculating_Time_Complexity.md).)*
+
+- **o(1)** - Best! Constant time
 - **O(log n)** - Excellent! Logarithmic
 - **O(n)** - Good! Linear
 - **O(n log n)** - Decent! Linearithmic
@@ -378,8 +334,9 @@ def mystery_function_3(n):
 - **O(2ⁿ)** - Avoid! Exponential
 - **O(n!)** - Never use for large n!
 
-**Golden Rule:** Aim for O(1), O(log n), or O(n) whenever possible! 🎯
+**Golden Rule:** Aim for o(1), O(log n), or O(n) whenever possible! 🎯
 
 ---
 
-*Next: Calculating Time Complexity of Your Code*
+_Previous: [What is Complexity?](01_What_is_Complexity.md)_  
+_Next: [Asymptotic Notations](03_Asymptotic_Notations.md)_

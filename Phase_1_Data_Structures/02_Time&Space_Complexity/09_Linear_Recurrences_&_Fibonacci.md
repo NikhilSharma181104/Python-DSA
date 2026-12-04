@@ -226,3 +226,8 @@ $$\text{Time Complexity: } \mathbf{\Theta(3^n)}$$
 2. **Agar subtraction hai ($n-1, n-2$):** Use Characteristic Equation method.
 3. **Fibonacci time complexity:** Exactly $\Theta(1.618^n)$, loosely $O(2^n)$.
 4. **Fibonacci closed form:** Binet's Formula allows calculating in $O(1)$ or $O(\log n)$ without recursion.
+
+---
+
+_Previous: [Recurrence Relations & Master Theorem](08_Recurrence_Relations_&_Master_Theorem.md)_  
+_Next: [Complexity Classes (P vs NP) & Module Summary](10_NP_Completeness_&_Summary.md)_

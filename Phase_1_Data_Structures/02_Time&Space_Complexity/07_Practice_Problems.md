@@ -678,5 +678,10 @@ def is_palindrome(s):
 ### Next Advanced Topics in this Module:
 - [08_Recurrence_Relations_&_Master_Theorem.md](08_Recurrence_Relations_&_Master_Theorem.md) ⚡
 - [09_Linear_Recurrences_&_Fibonacci.md](09_Linear_Recurrences_&_Fibonacci.md) 🔢
-- [10_Recursion_Space_&_NP_Completeness.md](10_Recursion_Space_&_NP_Completeness.md) 🌐
+- [10_NP_Completeness_&_Summary.md](10_NP_Completeness_&_Summary.md) 🌐
+
+---
+
+_Previous: [Space Complexity](06_Space_Complexity.md)_  
+_Next: [Recurrence Relations & Master Theorem](08_Recurrence_Relations_&_Master_Theorem.md)_
 

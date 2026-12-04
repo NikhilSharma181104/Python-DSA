@@ -106,12 +106,12 @@ def double_list(arr):
 
 1. **Complexity is about growth rate**, not exact execution time in seconds.
 2. **Time Complexity** counts how operations scale with `n`; **Space Complexity** counts how extra memory scales with `n`.
-3. Constants and lower-order terms become negligible when `n` is large (covered next in Asymptotic Notations).
+3. Constants and lower-order terms become negligible when `n` is large (covered next in Big O & Asymptotic Notations).
 4. Always check input constraints first—they hint at the expected complexity!
 
 ---
 
 ## Next Steps
 
-- Continue to [Asymptotic Notations](02_Asymptotic_Notations.md) to learn Big O, Big Omega ($\Omega$), and Big Theta ($\Theta$).
-- Jump ahead to [Space Complexity](06_Space_Complexity.md) for auxiliary space vs. input space and recursion stack analysis.
+- Continue to [Big O Notation](02_Big_O_Notation.md) to explore the common complexity family ($O(1)$ through $O(n!)$).
+- Or jump to [Space Complexity](06_Space_Complexity.md) for auxiliary space and recursion stack analysis.

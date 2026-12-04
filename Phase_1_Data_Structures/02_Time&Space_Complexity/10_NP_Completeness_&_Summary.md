@@ -1,78 +1,14 @@
-# Recursion Space Complexity & Complexity Classes (P vs NP)
+# Complexity Classes (P vs NP) & Module Summary
 
 ## Introduction (परिचय)
 
-Is guide mein hum do bohot zaroori topics cover karenge jo Kunal Kushwaha ke lecture ke important highlights hain:
-1. **Recursion ka Space Complexity Call Stack ke sath kaise nikalein?** (Height of tree vs total nodes) 🧠
-2. **Complexity Classes kya hain? (P, NP, NP-Hard, NP-Complete aur $1 Million Millennium Problem)** 🌐
+Is final guide mein hum Computer Science ke sabse bade open question aur complexity classes ko samjhenge: **P, NP, NP-Complete, NP-Hard**, aur $1 Million Millennium Problem (**P vs NP**).
+
+*(Recursion call-stack space complexity ab [Space Complexity](06_Space_Complexity.md) mein covered hai.)*
 
 ---
 
-# Part 1: Recursion Space Complexity & Call Stack Dynamics 🧠
-
-Bohot saare beginners recursion ka space complexity nikalne mein galti karte hain:
-> *"Fibonacci tree mein $2^n$ nodes hain, toh kya space complexity $O(2^n)$ hai?"*  
-> ❌ **BILKUL NAHI!**  
-> Space complexity **$O(n)$** hoti hai. Aao samjhein kyu!
-
----
-
-### The Fundamental Rule of Recursion Space:
-$$\mathbf{\text{Auxiliary Space Complexity of Recursion}} = \mathbf{\text{Height of the Call Tree}}$$
-
-### Why? (Call Stack Lifecycle)
-Computer memory mein call stack ek time par **sirf ek branch** ko store karta hai.
-- Jab function call hoti hai $\to$ Stack mein push hota hai.
-- Jab function return karta hai $\to$ Stack se pop (delete) ho jata hai!
-- **Do sibling recursive calls kabhi bhi call stack mein ek sath nahi hote!**
-
----
-
-### Visual Walkthrough: `fib(4)` Call Stack
-
-```
-               fib(4)                     <-- Level 0 (Height 1)
-             /        \
-         fib(3)        fib(2)             <-- Level 1 (Height 2)
-        /      \       /    \
-     fib(2)   fib(1) fib(1) fib(0)        <-- Level 2 (Height 3)
-     /    \
-  fib(1) fib(0)                           <-- Level 3 (Height 4)
-```
-
-Dekho stack ka flow step-by-step:
-
-1. `fib(4)` call hua $\to$ Stack: `[fib(4)]`
-2. `fib(3)` call hua $\to$ Stack: `[fib(4), fib(3)]`
-3. `fib(2)` call hua $\to$ Stack: `[fib(4), fib(3), fib(2)]`
-4. `fib(1)` call hua $\to$ Stack: `[fib(4), fib(3), fib(2), fib(1)]` (Max depth = 4 reached!)
-5. `fib(1)` return hua $\to$ Stack: `[fib(4), fib(3), fib(2)]`
-6. `fib(0)` call hua $\to$ Stack: `[fib(4), fib(3), fib(2), fib(0)]`
-7. `fib(0)` aur `fib(2)` return hue $\to$ Stack wapas chhota ho gaya: `[fib(4), fib(3)]`
-8. Ab right side wala `fib(1)` call hoga...
-
-**Key Insight:**  
-Right side wala subtree tab tak memory mein aayega hi nahi jab tak left side complete ho kar stack se bahar na nikal jaye!  
-Isliye maximum stack size kabhi bhi **tree ki height ($n$)** se zyada nahi hota.
-
-$$\text{Time Complexity: } O(1.618^n) \quad | \quad \text{Space Complexity: } \mathbf{O(n)}$$
-
----
-
-### Comparison: Time vs Space in Recursive Patterns
-
-| Algorithm Pattern | Recursion Recurrence | Time Complexity | Auxiliary Space (Tree Height) |
-| :--- | :--- | :--- | :--- |
-| **Factorial / Linear Recursion** | $T(n) = T(n-1) + O(1)$ | $O(n)$ | $\mathbf{O(n)}$ |
-| **Binary Search (Recursive)** | $T(n) = T(n/2) + O(1)$ | $O(\log n)$ | $\mathbf{O(\log n)}$ |
-| **Merge Sort** | $T(n) = 2T(n/2) + O(n)$ | $O(n \log n)$ | $\mathbf{O(n)}$ (Array) / $\mathbf{O(\log n)}$ (Stack) |
-| **Fibonacci (Naive)** | $T(n) = T(n-1) + T(n-2)$ | $O(1.618^n)$ | $\mathbf{O(n)}$ |
-| **Tower of Hanoi** | $T(n) = 2T(n-1) + O(1)$ | $O(2^n)$ | $\mathbf{O(n)}$ |
-| **Generate Subsets (Powerset)**| $T(n) = 2T(n-1) + O(1)$ | $O(2^n)$ | $\mathbf{O(n)}$ |
-
----
-
-# Part 2: Complexity Classes (P, NP, NP-Complete) 🌐
+## Complexity Classes (P, NP, NP-Complete) 🌐
 
 Lecture ke aakhri part mein Kunal ne Computer Science ke sabse bade open question ki charcha ki hai: **P vs NP**.
 
@@ -161,12 +97,16 @@ Jab aapko real-world mein coding problem mile:
 Ab aapka **Time & Space Complexity** module complete ho chuka hai!
 
 - [01_What_is_Complexity.md](01_What_is_Complexity.md) $\to$ Basics & Operations count
-- [02_Asymptotic_Notations.md](02_Asymptotic_Notations.md) $\to$ Big-O, Omega, Theta, Little-o, Little-omega
-- [03_Big_O_Notation.md](03_Big_O_Notation.md) $\to$ Growth hierarchy & Dominance
+- [02_Big_O_Notation.md](02_Big_O_Notation.md) $\to$ Growth hierarchy & Big O family
+- [03_Asymptotic_Notations.md](03_Asymptotic_Notations.md) $\to$ Formal bounds: $O, \Omega, \Theta, o, \omega$
 - [04_Best_Average_Worst_Case.md](04_Best_Average_Worst_Case.md) $\to$ Scenario analysis
 - [05_Calculating_Time_Complexity.md](05_Calculating_Time_Complexity.md) $\to$ Iterative loops & shortcuts
-- [06_Space_Complexity.md](06_Space_Complexity.md) $\to$ Memory & In-place algorithms
+- [06_Space_Complexity.md](06_Space_Complexity.md) $\to$ Auxiliary memory, In-place & Recursion call stack
 - [07_Practice_Problems.md](07_Practice_Problems.md) $\to$ 22 Graded problems
 - [08_Recurrence_Relations_&_Master_Theorem.md](08_Recurrence_Relations_&_Master_Theorem.md) $\to$ Divide & Conquer, Master Theorem, Akra-Bazzi
 - [09_Linear_Recurrences_&_Fibonacci.md](09_Linear_Recurrences_&_Fibonacci.md) $\to$ Characteristic Equations, Binet's formula, Golden ratio $\Theta(1.618^n)$
-- [10_Recursion_Space_&_NP_Completeness.md](10_Recursion_Space_&_NP_Completeness.md) $\to$ Call stack height, P, NP, NP-Complete
+- [10_NP_Completeness_&_Summary.md](10_NP_Completeness_&_Summary.md) $\to$ P, NP, NP-Complete & Module Summary
+
+---
+
+_Previous: [Linear Recurrence Relations & Fibonacci](09_Linear_Recurrences_&_Fibonacci.md)_

@@ -255,28 +255,6 @@ def quick_sort(arr):
 
 ---
 
-## Notation Summary
-
-### Big O (O) - Upper Bound
-**"Algorithm itne se zyada time NAHI lega"**
-- Worst case
-- Most commonly used
-- Example: O(n²) means "at most n² steps"
-
-### Omega (Ω) - Lower Bound
-**"Algorithm itne se kam time NAHI lega"**
-- Best case
-- Rarely used alone
-- Example: Ω(n) means "at least n steps"
-
-### Theta (Θ) - Tight Bound
-**"Algorithm exactly itna time lega"**
-- Average case
-- When best = worst
-- Example: Θ(n log n) means "exactly n log n steps"
-
----
-
 ## When Each Case Matters
 
 ### Best Case Matters When:
@@ -416,4 +394,5 @@ def is_sorted(arr):
 
 ---
 
-*Next: Practice Problems and Real-World Applications*
+_Previous: [Asymptotic Notations](03_Asymptotic_Notations.md)_  
+_Next: [Calculating Time Complexity](05_Calculating_Time_Complexity.md)_

@@ -418,4 +418,5 @@ def mystery4(n):
 
 ---
 
-*Next: Space Complexity*
+_Previous: [Best, Average, and Worst Case Analysis](04_Best_Average_Worst_Case.md)_  
+_Next: [Space Complexity](06_Space_Complexity.md)_

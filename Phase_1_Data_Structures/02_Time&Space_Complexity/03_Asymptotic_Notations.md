@@ -50,17 +50,10 @@ def example(n):
 
 #### Visual Representation:
 
-```
-Time
-  |     f(n)
-  |    /
-  |   /_____ c × g(n) (upper bound)
-  | /
-  |/________
-      Input Size (n)
+<p align="center">
+  <img src="assets/big-o.png" width="600">
+</p>
 
-f(n) never crosses c × g(n)
-```
 
 #### Real-World Analogy:
 
@@ -128,18 +121,9 @@ def linear_search(arr, target):
 
 #### Visual Representation:
 
-```
-Time
-  |     f(n)
-  |    /
-  |   /
-  | /_____ c × g(n) (lower bound)
-  |/
-  |________
-      Input Size (n)
-
-f(n) never goes below c × g(n)
-```
+<p align="center">
+  <img src="assets/big-omega.png" width="600">
+</p>
 
 #### Real-World Analogy:
 
@@ -211,18 +195,9 @@ def print_array(arr):
 
 #### Visual Representation:
 
-```
-Time
-  |     c₂ × g(n) (upper bound)
-  |    /
-  |   /_____ f(n) (sandwiched)
-  | /_____ c₁ × g(n) (lower bound)
-  |/
-  |________
-      Input Size (n)
-
-f(n) is sandwiched between two bounds
-```
+<p align="center">
+  <img src="assets/big-theta.png" width="600">
+</p>
 
 #### Real-World Analogy:
 
@@ -299,21 +274,9 @@ lim (n→∞) f(n)/g(n) = 0
 
 #### Visual Representation:
 
-```
-Time
-  |        g(n)
-  |       /
-  |      /
-  |     /_____ f(n) (always below, never touches)
-  |    /
-  |   /
-  |  /
-  | /
-  |/________
-      Input Size (n)
-
-f(n) is always strictly below g(n)
-```
+<p align="center">
+  <img src="assets/little-o.png" width="600">
+</p>
 
 #### Real-World Analogy:
 
@@ -383,19 +346,9 @@ lim (n→∞) f(n)/g(n) = ∞
 
 #### Visual Representation:
 
-```
-Time
-  |     f(n) (always above, never touches)
-  |    /
-  |   /
-  |  /_____ g(n)
-  | /
-  |/
-  |________
-      Input Size (n)
-
-f(n) is always strictly above g(n)
-```
+<p align="center">
+  <img src="assets/little-omega.png" width="600">
+</p>
 
 #### Real-World Analogy:
 
@@ -476,95 +429,7 @@ f(n) is always strictly above g(n)
 
 ---
 
-## Practical Examples
-
-### Example 1: Linear Search
-
-```python
-def linear_search(arr, target):
-    for i in range(len(arr)):
-        if arr[i] == target:
-            return i
-    return -1
-```
-
-**Analysis:**
-
-- **Best case:** Ω(1) - Target at first position
-- **Worst case:** O(n) - Target at end or not present
-- **Average case:** Θ(n) - Expected n/2 comparisons
-- **Also:** o(n²) - Grows slower than n²
-- **Also:** ω(1) - Grows faster than constant
-
----
-
-### Example 2: Binary Search
-
-```python
-def binary_search(arr, target):
-    left, right = 0, len(arr) - 1
-    while left <= right:
-        mid = (left + right) // 2
-        if arr[mid] == target:
-            return mid
-        elif arr[mid] < target:
-            left = mid + 1
-        else:
-            right = mid - 1
-    return -1
-```
-
-**Analysis:**
-
-- **Best case:** Ω(1) - Target at middle
-- **Worst case:** O(log n) - Target at end or not present
-- **Average case:** Θ(log n) - Expected log n comparisons
-- **Also:** o(n) - Grows slower than n
-- **Also:** ω(1) - Grows faster than constant
-
----
-
-### Example 3: Bubble Sort
-
-```python
-def bubble_sort(arr):
-    n = len(arr)
-    for i in range(n):
-        for j in range(n - i - 1):
-            if arr[j] > arr[j + 1]:
-                arr[j], arr[j + 1] = arr[j + 1], arr[j]
-```
-
-**Analysis:**
-
-- **Best case:** Ω(n²) - Even if sorted (without optimization)
-- **Worst case:** O(n²) - Reverse sorted
-- **Average case:** Θ(n²) - Random order
-- **Also:** o(n³) - Grows slower than n³
-- **Also:** ω(n) - Grows faster than n
-
----
-
-### Example 4: Merge Sort
-
-```python
-def merge_sort(arr):
-    if len(arr) <= 1:
-        return arr
-    mid = len(arr) // 2
-    left = merge_sort(arr[:mid])
-    right = merge_sort(arr[mid:])
-    return merge(left, right)
-```
-
-**Analysis:**
-
-- **Best case:** Ω(n log n)
-- **Worst case:** O(n log n)
-- **Average case:** Θ(n log n)
-- **Tight bound:** Θ(n log n) - Always same!
-- **Also:** o(n²) - Grows slower than n²
-- **Also:** ω(n) - Grows faster than n
+*(Full algorithm walkthroughs using $O$, $\Omega$, and $\Theta$ on Linear Search, Binary Search, Bubble Sort, and Merge Sort are covered next in [Best, Average, and Worst Case Analysis](04_Best_Average_Worst_Case.md).)*
 
 ---
 
@@ -623,8 +488,7 @@ def merge_sort(arr):
 From slowest to fastest:
 
 ```
-O(1) < O(log log n) < O(log n) < O(√n) < O(n) < O(n log n)
-< O(n²) < O(n³) < O(2ⁿ) < O(n!) < O(nⁿ)
+O(1) < O(log log n) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!) < O(nⁿ)
 ```
 
 ### With Little o:
@@ -664,5 +528,5 @@ n³ = o(2ⁿ)
 
 ---
 
-_Previous: Big O Notation_
-_Next: Best, Average, and Worst Case Analysis_
+_Previous: [Big O Notation](02_Big_O_Notation.md)_  
+_Next: [Best, Average, and Worst Case Analysis](04_Best_Average_Worst_Case.md)_

@@ -64,6 +64,43 @@ Level k (leaves):   c      c      c  ...   c            = 2^k * c    = cn
 
 ---
 
+### Example 2 (Leaves Dominate): $T(n) = 4T(n/2) + cn$
+Yahan har level par sub-problems 4 guna badh rahe hain, jabki size half ho raha hai:
+
+```
+Level 0:               cn                               = cn
+                   /  |  |  \
+Level 1:      c(n/2) ... (4 nodes)                      = 4 * c(n/2) = 2cn
+Level 2:      c(n/4) ... (16 nodes)                     = 16 * c(n/4) = 4cn
+...
+Level i:      4^i nodes, each c(n/2^i)                  = 2^i * cn
+Level log2(n): 4^(log2 n) = n^2 leaves, each c          = c * n^2
+```
+
+- **Total Work:**
+  $$\text{Total} = cn \left(1 + 2 + 4 + \dots + 2^{\log_2 n - 1}\right) + \Theta(n^2)$$
+  Geometric series mein **last term (leaves)** dominate karti hai:
+  $$\sum_{i=0}^{\log_2 n - 1} 2^i = 2^{\log_2 n} - 1 = n - 1$$
+  $$\text{Total Work} = cn(n - 1) + \Theta(n^2) = \mathbf{\Theta(n^2)}$$
+
+---
+
+### Example 3 (Root Dominates): $T(n) = 2T(n/2) + cn^2$
+```
+Level 0:               cn^2                             = cn^2
+                     /      \
+Level 1:       c(n/2)^2    c(n/2)^2                     = 2 * c(n^2/4) = (1/2)cn^2
+Level 2:     4 nodes, each c(n/4)^2                     = 4 * c(n^2/16) = (1/4)cn^2
+...
+```
+
+- **Total Work:**
+  $$\text{Total} = cn^2 \left(1 + \frac{1}{2} + \frac{1}{4} + \dots \right)$$
+  Decreasing geometric series ($\sum_{i=0}^{\infty} (1/2)^i = 2$) mein **first term (root)** dominate karti hai:
+  $$\text{Total Work} \le 2cn^2 \implies \mathbf{\Theta(n^2)}$$
+
+---
+
 ## 2. Substitution / Guess Method (Mathematical Induction) ✍️
 
 Substitution method do steps mein kaam karta hai:
@@ -103,6 +140,35 @@ $$T(n) \le 2\left(c \frac{n}{2} - d\right) + 1 = cn - 2d + 1$$
 Hume chahiye $cn - 2d + 1 \le cn - d$:
 $$-2d + 1 \le -d \implies \mathbf{d \ge 1}$$
 Proof easily pass ho gaya! $\implies \mathbf{T(n) = O(n)}$.
+
+---
+
+### Worked Example 2: Polynomial Root-Dominated Recurrence
+$$T(n) = 2T(\lfloor n/2 \rfloor) + n^2$$
+
+1. **Guess:** $T(n) \le cn^2$ for some constant $c > 0$.
+2. **Induction Hypothesis:** Assume $T(m) \le cm^2$ for all $m < n$.
+3. **Inductive Step:**
+   $$T(n) \le 2c\left(\frac{n}{2}\right)^2 + n^2 = \frac{c}{2}n^2 + n^2 = \left(\frac{c}{2} + 1\right)n^2$$
+   Hume chahiye $\left(\frac{c}{2} + 1\right)n^2 \le cn^2$:
+   $$\frac{c}{2} + 1 \le c \implies \mathbf{c \ge 2}$$
+4. **Base Case:** Choose $c \ge 2$ large enough for $n_0 = 1$.  
+   Proof successful! $\implies \mathbf{T(n) = O(n^2)}$.
+
+---
+
+### Worked Example 3: Change of Variables Trick (Square-Root Split) 💡
+$$T(n) = 2T(\sqrt{n}) + \log_2 n$$
+*(Master Theorem direct nahi lag sakta kyunki $\sqrt{n}$ divide nahi ho raha — variable change karo!)*
+
+1. **Substitute $n = 2^m$** (so $m = \log_2 n$, aur $\sqrt{n} = 2^{m/2}$):
+   $$T(2^m) = 2T(2^{m/2}) + m$$
+2. **Rename $S(m) = T(2^m)$:**
+   $$S(m) = 2S(m/2) + m$$
+3. **Solve for $S(m)$** (same as Merge Sort):
+   $$S(m) = \Theta(m \log m)$$
+4. **Substitute back $m = \log_2 n$:**
+   $$T(n) = \mathbf{\Theta(\log n \cdot \log \log n)}$$
 
 ---
 
@@ -146,6 +212,32 @@ $$f(n) = \Theta(n^{\log_b a} \log^k n)$$
 | **$k > -1$** | $T(n) = \Theta(n^{\log_b a} \log^{k+1} n)$ | $T(n) = 2T(n/2) + n \implies \Theta(n \log n)$ |
 | **$k = -1$** | $T(n) = \mathbf{\Theta(n^{\log_b a} \log \log n)}$ | $T(n) = 2T(n/2) + \frac{n}{\log n} \implies \mathbf{\Theta(n \log \log n)}$ |
 | **$k < -1$** | $T(n) = \mathbf{\Theta(n^{\log_b a})}$ | $T(n) = 2T(n/2) + \frac{n}{\log^2 n} \implies \mathbf{\Theta(n)}$ |
+
+---
+
+### 🔢 How to Calculate $k$ in Case 2? ($k$ kaise nikalte hain?)
+
+Case 2 mein **$k$** ka matlab hota hai **$\log n$ ki power (exponent)** jab hum $f(n)$ ko $n^{\log_b a} \log^k n$ ki form mein likhte hain:
+
+$$f(n) = \Theta\left(n^{\log_b a} \cdot \log^k n\right)$$
+
+**Steps to find $k$:**
+1. Pehle **$n^{\log_b a}$** calculate karo.
+2. Ab $f(n)$ ko $n^{\log_b a}$ se divide karke (ya match karke) dekho ki $\log n$ ki power kya bachti hai:
+   $$\frac{f(n)}{n^{\log_b a}} = \Theta(\log^k n)$$
+3. Jo power $\log n$ par aaye, wahi **$k$** hai!  
+   *(Agar koi $\log n$ term na ho, toh $\log^0 n = 1$ hota hai, isliye **$k = 0$** hoga.)*
+
+| Recurrence | $n^{\log_b a}$ | Rewrite $f(n)$ as $n^{\log_b a} \log^k n$ | Value of $k$ | Final Complexity |
+| :--- | :--- | :--- | :--- | :--- |
+| $T(n) = 2T(n/2) + n$ | $n$ | $n \cdot \log^0 n$ | **$k = 0$** | $\Theta(n \log n)$ |
+| $T(n) = 2T(n/2) + n \log n$ | $n$ | $n \cdot \log^1 n$ | **$k = 1$** | $\Theta(n \log^2 n)$ |
+| $T(n) = 2T(n/2) + n \log^3 n$ | $n$ | $n \cdot \log^3 n$ | **$k = 3$** | $\Theta(n \log^4 n)$ |
+| $T(n) = T(n/2) + 1$ | $1$ | $1 \cdot \log^0 n$ | **$k = 0$** | $\Theta(\log n)$ |
+| $T(n) = 2T(n/2) + \frac{n}{\log n}$ | $n$ | $n \cdot \log^{-1} n$ | **$k = -1$** | $\Theta(n \log \log n)$ |
+| $T(n) = 2T(n/2) + \frac{n}{\log^2 n}$ | $n$ | $n \cdot \log^{-2} n$ | **$k = -2$** | $\Theta(n)$ *(since $k < -1$)* |
+
+> **Note (Other Textbook Notation):** Kuch books/lectures mein Master Theorem ko $f(n) = \Theta(n^k \log^p n)$ ki form mein likha jata hai. Wahan **$k$**, $n$ ki power hoti hai (jise $\log_b a$ se compare karte hain) aur **$p$**, $\log n$ ki power hoti hai. Is note mein standard CLRS notation use hui hai jahan **$k$** $\log n$ ki power hai.
 
 ---
 
@@ -330,6 +422,21 @@ $$T(n) \le T\left(\frac{n}{5}\right) + T\left(\frac{7n}{10}\right) + cn$$
 
 ---
 
+#### Example 6: Floor Rounding + Log Power ($k = 1$)
+$$T(n) = 2T(\lfloor n/2 \rfloor) + n \log n$$
+- $a_1 = 2, b_1 = \frac{1}{2}$, perturbation $h_1(n) = \lfloor n/2 \rfloor - n/2$ satisfies $|h_1(n)| \le 1 = O\!\left(\frac{n}{\log^2 n}\right)$ (so floor can be ignored!), and $g(n) = n \ln n$.
+- **Step 1: Find $p$:**
+  $$2\left(\frac{1}{2}\right)^p = 1 \implies \mathbf{p = 1}$$
+- **Step 2: Solve Integral (with $x_0 = 2$):**
+  $$\int_{2}^{n} \frac{u \ln u}{u^{1+1}} \, du = \int_{2}^{n} \frac{\ln u}{u} \, du$$
+  Substitute $t = \ln u \implies dt = \frac{1}{u} du$:
+  $$= \int_{\ln 2}^{\ln n} t \, dt = \frac{1}{2}(\ln^2 n - \ln^2 2) = \Theta(\log^2 n)$$
+- **Step 3: Combine:**
+  $$T(n) = \Theta\left(n^1 \left(1 + \log^2 n\right)\right) = \mathbf{\Theta(n \log^2 n)}$$
+*(Matches Master Theorem Case 2 with $k = 1 \implies \Theta(n \log^{1+1} n)$!)*
+
+---
+
 ## Comparison Table: Which Method When?
 
 | Feature | Recursion Tree | Substitution Method | Master Theorem | Akra-Bazzi Method |
@@ -348,3 +455,8 @@ $$T(n) \le T\left(\frac{n}{5}\right) + T\left(\frac{7n}{10}\right) + cn$$
 2. **Unequal Subproblems ($T(n/5) + T(7n/10)$) ya $\log$ gap ($n/\log n$):** Direct **Akra-Bazzi Method** lagao!
 3. **Subtraction Recurrence ($T(n-1) + f(n)$):** Use **Decreasing Recurrences Theorem** or **Characteristic Equations** ([09_Linear_Recurrences_&_Fibonacci.md](09_Linear_Recurrences_&_Fibonacci.md)).
 4. **Induction Proof zaroori ho:** Use **Substitution Method** with the subtraction trick ($cn - d$).
+
+---
+
+_Previous: [Practice Problems](07_Practice_Problems.md)_  
+_Next: [Linear Recurrence Relations & Fibonacci](09_Linear_Recurrences_&_Fibonacci.md)_

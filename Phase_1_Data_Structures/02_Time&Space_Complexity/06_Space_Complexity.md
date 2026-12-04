@@ -211,7 +211,15 @@ def factorial(n):
 # Space: O(n) - Call stack
 ```
 
-### Example 2: Binary Recursion
+### Example 2: Binary Recursion (Call Stack Lifecycle)
+
+Bohot saare beginners recursion ka space complexity nikalne mein galti karte hain:
+> *"Fibonacci tree mein $2^n$ nodes hain, toh kya space complexity $O(2^n)$ hai?"*
+> ❌ **BILKUL NAHI!** Space complexity **$O(n)$** hoti hai.
+
+$$\mathbf{\text{Auxiliary Space Complexity of Recursion}} = \mathbf{\text{Height of the Call Tree}}$$
+
+Computer memory mein call stack ek time par **sirf ek branch** ko store karta hai—do sibling recursive calls kabhi bhi call stack mein ek sath nahi hote:
 
 ```python
 def fibonacci(n):
@@ -219,17 +227,34 @@ def fibonacci(n):
         return n
     return fibonacci(n-1) + fibonacci(n-2)
 
-# Call tree:
-#           fib(5)
-#          /      \
-#      fib(4)    fib(3)
-#      /   \      /   \
-#   fib(3) fib(2) ...
+# Call tree for fib(4):
+#                fib(4)                     <-- Level 0 (Height 1)
+#              /        \
+#          fib(3)        fib(2)             <-- Level 1 (Height 2)
+#         /      \       /    \
+#      fib(2)   fib(1) fib(1) fib(0)        <-- Level 2 (Height 3)
+#      /    \
+#   fib(1) fib(0)                           <-- Level 3 (Height 4)
 #
-# Maximum depth at any time: n (longest path)
-# Space: O(n) - Not O(2^n)!
-# Why? Only one path active at a time in stack
+# Stack flow:
+# 1. fib(4) -> [fib(4)]
+# 2. fib(3) -> [fib(4), fib(3)]
+# 3. fib(2) -> [fib(4), fib(3), fib(2)]
+# 4. fib(1) -> [fib(4), fib(3), fib(2), fib(1)]  (Max depth = 4)
+# 5. fib(1) returns -> [fib(4), fib(3), fib(2)], then fib(0) runs and pops
+# 6. Right subtree fib(2) only enters stack AFTER left subtree finishes!
+#
+# Time: O(1.618^n) | Auxiliary Space: O(n)
 ```
+
+| Algorithm Pattern | Recursion Recurrence | Time Complexity | Auxiliary Space (Tree Height) |
+| :--- | :--- | :--- | :--- |
+| **Factorial / Linear Recursion** | $T(n) = T(n-1) + O(1)$ | $O(n)$ | $\mathbf{O(n)}$ |
+| **Binary Search (Recursive)** | $T(n) = T(n/2) + O(1)$ | $O(\log n)$ | $\mathbf{O(\log n)}$ |
+| **Merge Sort** | $T(n) = 2T(n/2) + O(n)$ | $O(n \log n)$ | $\mathbf{O(n)}$ (Array) / $\mathbf{O(\log n)}$ (Stack) |
+| **Fibonacci (Naive)** | $T(n) = T(n-1) + T(n-2)$ | $O(1.618^n)$ | $\mathbf{O(n)}$ |
+| **Tower of Hanoi** | $T(n) = 2T(n-1) + O(1)$ | $O(2^n)$ | $\mathbf{O(n)}$ |
+| **Generate Subsets (Powerset)** | $T(n) = 2T(n-1) + O(1)$ | $O(2^n)$ | $\mathbf{O(n)}$ |
 
 ### Example 3: Tail Recursion (Optimized)
 
@@ -506,4 +531,5 @@ def mystery4(arr):
 
 ---
 
-_Next: Practice Problems_
+_Previous: [Calculating Time Complexity](05_Calculating_Time_Complexity.md)_  
+_Next: [Practice Problems](07_Practice_Problems.md)_
