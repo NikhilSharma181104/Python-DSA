@@ -179,9 +179,9 @@ def can_permute_palindrome(s: str) -> bool:
 
 | # | Problem | Difficulty | Key Concept | Local Solution File |
 |---|---|---|---|---|
-| 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | Full $2^n$ power set enumeration | [`03_subsets.py`](../../04_Problems/02_Medium/03_subsets.py) |
+| 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | Full $2^n$ power set enumeration | [`03_subsets.py`](../../../../Problems/03_Bit_Manipulation/02_Medium/03_subsets.py) |
 | 266 | [Palindrome Permutation](https://leetcode.com/problems/palindrome-permutation/) | Easy | Frequency parity toggle & `mask.bit_count() <= 1` | - |
-| 318 | [Maximum Product of Word Lengths](https://leetcode.com/problems/maximum-product-of-word-lengths/) | Medium | 26-bit letter masks & `(m1 & m2) == 0` | [`08_maximum_product_word_lengths.py`](../../04_Problems/02_Medium/08_maximum_product_word_lengths.py) |
+| 318 | [Maximum Product of Word Lengths](https://leetcode.com/problems/maximum-product-of-word-lengths/) | Medium | 26-bit letter masks & `(m1 & m2) == 0` | [`08_maximum_product_word_lengths.py`](../../../../Problems/03_Bit_Manipulation/02_Medium/08_maximum_product_word_lengths.py) |
 | 1461 | [Check If a String Contains All Binary Codes of Size K](https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/) | Medium | Rolling bitmask tracking $2^k$ seen codes | - |
 
 ---

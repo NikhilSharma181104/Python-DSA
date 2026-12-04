@@ -130,7 +130,7 @@ for i in range(n):
 
 | # | Problem | Difficulty | Key Concept | Local Solution File |
 |---|---|---|---|---|
-| 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | Power set enumeration | [`03_subsets.py`](../../04_Problems/02_Medium/03_subsets.py) |
+| 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | Power set enumeration | [`03_subsets.py`](../../../../Problems/03_Bit_Manipulation/02_Medium/03_subsets.py) |
 | 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Medium | Sorting & tuple deduplication | [`01_subset_enumeration.py`](01_subset_enumeration.py#L158-L178) |
 | 1863 | [Sum of All Subset XOR Totals](https://leetcode.com/problems/sum-of-all-subset-xor-totals/) | Easy | Bit contribution shortcut | [`01_subset_enumeration.py`](01_subset_enumeration.py#L180-L216) |
 | 2044 | [Count Number of Maximum Bitwise-OR Subsets](https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/) | Medium | Array OR maximum matching | [`01_subset_enumeration.py`](01_subset_enumeration.py#L218-L246) |
