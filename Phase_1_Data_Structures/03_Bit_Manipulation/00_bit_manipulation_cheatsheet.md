@@ -395,7 +395,7 @@ Used when assigning $n$ items where $n \le 20$:
 
 ---
 
-### 5. Interview Special: Binary Powerset Target Matching ([Infosys SP/DSE Pattern](05_interview/00_explanation.md))
+### 5. Interview Special: Binary Powerset Target Matching ([Infosys SP/DSE Pattern](04_interview/00_explanation.md))
 A classic interview question combining base conversion, bit string manipulation, and powersets:
 1. Given integer `num = 11`, convert to binary string: `"1011"` ($L = 4$).
 2. Use an integer mask `0 .. 2^L - 1` to generate all $2^L$ character subsets.
@@ -484,7 +484,7 @@ flowchart TD
 | **Wonderful Substrings**| [LC 1915](https://leetcode.com/problems/number-of-wonderful-substrings/) | $O(10n)$ | $O(2^{10})$ | 10-bit prefix parity: check `cur` & `cur^(1<<k)`| [`04_find_xor_beauty_array.py`](../../Problems/03_Bit_Manipulation/03_Hard/04_find_xor_beauty_array.py#L33-L62) |
 | **XOR Beauty of Array**| [LC 2527](https://leetcode.com/problems/find-xor-beauty-of-array/) | $O(n)$ | $O(1)$ | Symmetry reduction: simplifies to XOR all | [`04_find_xor_beauty_array.py`](../../Problems/03_Bit_Manipulation/03_Hard/04_find_xor_beauty_array.py#L65-L83) |
 | **Minimum XOR Sum DP** | [LC 1879](https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/) | $O(n \cdot 2^n)$ | $O(2^n)$ | Bitmask DP assignment: `dp[mask]` | [`03_minimum_xor_sum_assignment.py`](../../Problems/03_Bit_Manipulation/03_Hard/03_minimum_xor_sum_assignment.py) |
-| **Binary Powerset Target**| Infosys SP | $O(L \cdot 2^L)$ | $O(2^L)$ | `bin()` $\to$ mask enumeration $\to$ `int(s, 2)` | [`01_binary_powerset_target.py`](05_interview/01_binary_powerset_target.py) |
+| **Binary Powerset Target**| Infosys SP | $O(L \cdot 2^L)$ | $O(2^L)$ | `bin()` $\to$ mask enumeration $\to$ `int(s, 2)` | [`01_binary_powerset_target.py`](04_interview/01_binary_powerset_target.py) |
 
 ---
 
