@@ -1,6 +1,6 @@
 # ⚡ Applied Usage Revision — Subsets, Bit Checks & Prefix XOR Cheatsheet
 
-> **Next-Day Prep**: Designed for rapid 5-minute active recall before tackling LeetCode Problems in `04_Problems` (`01_Easy`, `02_Medium`, `03_Hard`). Covers applied techniques from `03_Usage`: [`01_Subset_via_Bits`](../03_Usage/01_Subset_via_Bits/00_pattern_explanation.md), [`02_Bit_Checks`](../03_Usage/02_Bit_Checks/00_pattern_explanation.md), and [`03_Prefix_XOR`](../03_Usage/03_Prefix_XOR/00_pattern_explanation.md).
+> **Next-Day Prep**: Designed for rapid 5-minute active recall before tackling LeetCode Problems in `04_Problems` (`01_Easy`, `02_Medium`, `03_Hard`). Covers applied techniques from `03_Usage`: [`01_Subset_via_Bits`](../../Phase_1_Data_Structures/03_Bit_Manipulation/03_Usage/01_Subset_via_Bits/00_pattern_explanation.md), [`02_Bit_Checks`](../../Phase_1_Data_Structures/03_Bit_Manipulation/03_Usage/02_Bit_Checks/00_pattern_explanation.md), and [`03_Prefix_XOR`](../../Phase_1_Data_Structures/03_Bit_Manipulation/03_Usage/03_Prefix_XOR/00_pattern_explanation.md).
 
 ---
 

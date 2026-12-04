@@ -142,7 +142,7 @@ These 15 micro-operations run in a single CPU cycle ($O(1)$) and form the founda
 Because XOR is commutative, associative, and satisfies $x \oplus x = 0$ and $x \oplus 0 = x$:
 $$(a \oplus b \oplus c \oplus a \oplus b) = (a \oplus a) \oplus (b \oplus b) \oplus c = 0 \oplus 0 \oplus c = \mathbf{c}$$
 
-#### 1. Single Number I ([LC 136](04_Problems/01_Easy/01_single_number.py))
+#### 1. Single Number I ([LC 136](../../Problems/03_Bit_Manipulation/01_Easy/01_single_number.py))
 Every element appears twice except one. XOR all items:
 ```python
 def single_number(nums: list[int]) -> int:
@@ -152,7 +152,7 @@ def single_number(nums: list[int]) -> int:
     return res  # O(n) time, O(1) space
 ```
 
-#### 2. Two Unique Numbers via Diff-Bit Partition ([LC 260](04_Problems/02_Medium/02_single_number_iii.py))
+#### 2. Two Unique Numbers via Diff-Bit Partition ([LC 260](../../Problems/03_Bit_Manipulation/02_Medium/02_single_number_iii.py))
 All numbers appear twice except $a$ and $b$.
 1. `xor_all = a ^ b`. Since $a \neq b$, `xor_all != 0`.
 2. Find any differing bit using LSB: `diff = xor_all & (-xor_all)`.
@@ -173,13 +173,13 @@ def single_number_iii(nums: list[int]) -> list[int]:
     return [a, b]  # O(n) time, O(1) space
 ```
 
-#### 3. Single Number II: Triples via Bit-Counting Modulo 3 ([LC 137](04_Problems/02_Medium/01_single_number_ii.py))
+#### 3. Single Number II: Triples via Bit-Counting Modulo 3 ([LC 137](../../Problems/03_Bit_Manipulation/02_Medium/01_single_number_ii.py))
 Every element appears 3 times except one.
 - Sum up bit $i$ across all numbers.
 - Any bit contributed by triplets sums to a multiple of 3.
 - $\text{sum}_i \pmod 3$ recovers bit $i$ of the unique number!
 
-#### 4. Total Hamming Distance ([LC 477](04_Problems/03_Hard/02_total_hamming_distance.py))
+#### 4. Total Hamming Distance ([LC 477](../../Problems/03_Bit_Manipulation/03_Hard/02_total_hamming_distance.py))
 Instead of comparing all $O(n^2)$ pairs, compute **column-by-column**:
 - At bit $i$, suppose $k$ numbers have a `1` bit, and $(n - k)$ numbers have a `0` bit.
 - Every pair of `(1, 0)` contributes $1$ to the total Hamming distance.
@@ -220,9 +220,9 @@ Binary:    0b0101  =  Decimal 5
 | **Largest Element Index** | $\max(S)$ | `mask.bit_length() - 1` | Index of highest set bit |
 
 #### Real-World Applications of Bitmasks:
-1. **Power Set Enumeration ([LC 78](04_Problems/02_Medium/03_subsets.py))**:
+1. **Power Set Enumeration ([LC 78](../../Problems/03_Bit_Manipulation/02_Medium/03_subsets.py))**:
    Iterate `mask` from $0$ to $2^n - 1$. If `(mask >> i) & 1`, include element $i$.
-2. **Alphabet Mask for Disjoint Strings ([LC 318](04_Problems/02_Medium/08_maximum_product_word_lengths.py))**:
+2. **Alphabet Mask for Disjoint Strings ([LC 318](../../Problems/03_Bit_Manipulation/02_Medium/08_maximum_product_word_lengths.py))**:
    Represent letters `'a'-'z'` in a 26-bit integer: `mask |= 1 << (ord(c) - ord('a'))`.
    Check if two words share any letter in $O(1)$ single CPU cycle: `(mask1 & mask2) == 0`.
 3. **Palindrome Permutation Parity ([LC 266](02_Patterns/02_Bit_Masking/00_pattern_explanation.md#3-oddeven-frequency-parity-palindrome-permutation))**:
@@ -277,7 +277,7 @@ $$\mathbf{\text{XOR}(\text{nums}[l \dots r]) = \text{prefix}[r + 1] \oplus \text
 
 ### Bitwise Arithmetic Without Standard Operators
 
-#### 1. Sum of Two Integers ([LC 371](04_Problems/02_Medium/04_sum_of_two_integers.py))
+#### 1. Sum of Two Integers ([LC 371](../../Problems/03_Bit_Manipulation/02_Medium/04_sum_of_two_integers.py))
 Simulate digital half-adders with full 32-bit two's complement masking:
 ```python
 def get_sum(a: int, b: int) -> int:
@@ -293,7 +293,7 @@ def get_sum(a: int, b: int) -> int:
     return a if a <= MAX else ~(a ^ MASK)
 ```
 
-#### 2. Divide Two Integers Without `/`, `*`, or `%` ([LC 29](04_Problems/02_Medium/10_divide_two_integers.py))
+#### 2. Divide Two Integers Without `/`, `*`, or `%` ([LC 29](../../Problems/03_Bit_Manipulation/02_Medium/10_divide_two_integers.py))
 Exponential bit-shift subtraction:
 ```python
 def divide(dividend: int, divisor: int) -> int:
@@ -314,7 +314,7 @@ def divide(dividend: int, divisor: int) -> int:
     return min(INT_MAX, max(INT_MIN, result))
 ```
 
-#### 3. Binary Exponentiation: Fast Power $x^n$ ([LC 50](04_Problems/02_Medium/11_pow_x_n_binary_exponentiation.py))
+#### 3. Binary Exponentiation: Fast Power $x^n$ ([LC 50](../../Problems/03_Bit_Manipulation/02_Medium/11_pow_x_n_binary_exponentiation.py))
 Every power $n$ can be decomposed into sum of powers of 2 (its binary set bits):
 $$x^{13} = x^{1101_2} = x^8 \cdot x^4 \cdot x^1$$
 ```python
@@ -328,7 +328,7 @@ def my_pow(x: float, n: int) -> float:
     return ans              # O(log n) time, O(1) space
 ```
 
-#### 4. Bitwise AND of Numbers Range $[m, n]$ ([LC 201](04_Problems/02_Medium/07_bitwise_and_range.py))
+#### 4. Bitwise AND of Numbers Range $[m, n]$ ([LC 201](../../Problems/03_Bit_Manipulation/02_Medium/07_bitwise_and_range.py))
 Any bit that flips between $m$ and $n$ becomes `0` in the AND product.
 The answer is simply the **common binary prefix** of $m$ and $n$:
 ```python
@@ -357,7 +357,7 @@ def gospers_hack(k: int, n: int):
 
 ---
 
-### 2. Binary Trie for Maximum XOR ([LC 421](04_Problems/02_Medium/06_maximum_xor_two_numbers.py) & [LC 1707](04_Problems/03_Hard/01_reverse_bits_hard.py))
+### 2. Binary Trie for Maximum XOR ([LC 421](../../Problems/03_Bit_Manipulation/02_Medium/06_maximum_xor_two_numbers.py) & [LC 1707](../../Problems/03_Bit_Manipulation/03_Hard/01_reverse_bits_hard.py))
 Given numbers, find $\max(x \oplus y)$:
 - Build a binary Trie storing the 30-bit binary representations of all numbers.
 - For any query $x$: at each bit $b$ (from MSB down to LSB), greedily try to traverse the branch with bit $1 - b$ (the opposite bit).
@@ -385,7 +385,7 @@ def sum_over_subsets(f: list[int]) -> list[int]:
 
 ---
 
-### 4. Bitmask Dynamic Programming ([LC 1879](04_Problems/03_Hard/03_minimum_xor_sum_assignment.py))
+### 4. Bitmask Dynamic Programming ([LC 1879](../../Problems/03_Bit_Manipulation/03_Hard/03_minimum_xor_sum_assignment.py))
 Used when assigning $n$ items where $n \le 20$:
 - `dp[mask]` = minimum cost when the subset of items encoded by `mask` has been assigned to the first $\text{popcount}(\text{mask})$ elements.
 - **Transition**:
@@ -455,35 +455,35 @@ flowchart TD
 
 | Problem | LeetCode # | Time Complexity | Space Complexity | Core Technique | Local Solution File |
 |---|---|---|---|---|---|
-| **Single Number** | [LC 136](https://leetcode.com/problems/single-number/) | $O(n)$ | $O(1)$ | `res ^= x` (Pairs cancel) | [`01_single_number.py`](04_Problems/01_Easy/01_single_number.py) |
-| **Number of 1 Bits** | [LC 191](https://leetcode.com/problems/number-of-1-bits/) | $O(k)$ | $O(1)$ | `n &= n - 1` (Brian Kernighan) | [`02_number_of_1_bits.py`](04_Problems/01_Easy/02_number_of_1_bits.py) |
-| **Reverse Bits** | [LC 190](https://leetcode.com/problems/reverse-bits/) | $O(32) = O(1)$ | $O(1)$ | 32-cycle shift and OR | [`03_reverse_bits.py`](04_Problems/01_Easy/03_reverse_bits.py) |
-| **Power of Two** | [LC 231](https://leetcode.com/problems/power-of-two/) | $O(1)$ | $O(1)$ | `n > 0 and (n & (n - 1)) == 0` | [`04_power_of_two.py`](04_Problems/01_Easy/04_power_of_two.py) |
-| **Counting Bits** | [LC 338](https://leetcode.com/problems/counting-bits/) | $O(n)$ | $O(n)$ | `dp[i] = dp[i >> 1] + (i & 1)` | [`05_counting_bits(DP).py`](04_Problems/01_Easy/05_counting_bits%28DP%29.py) |
+| **Single Number** | [LC 136](https://leetcode.com/problems/single-number/) | $O(n)$ | $O(1)$ | `res ^= x` (Pairs cancel) | [`01_single_number.py`](../../Problems/03_Bit_Manipulation/01_Easy/01_single_number.py) |
+| **Number of 1 Bits** | [LC 191](https://leetcode.com/problems/number-of-1-bits/) | $O(k)$ | $O(1)$ | `n &= n - 1` (Brian Kernighan) | [`02_number_of_1_bits.py`](../../Problems/03_Bit_Manipulation/01_Easy/02_number_of_1_bits.py) |
+| **Reverse Bits** | [LC 190](https://leetcode.com/problems/reverse-bits/) | $O(32) = O(1)$ | $O(1)$ | 32-cycle shift and OR | [`03_reverse_bits.py`](../../Problems/03_Bit_Manipulation/01_Easy/03_reverse_bits.py) |
+| **Power of Two** | [LC 231](https://leetcode.com/problems/power-of-two/) | $O(1)$ | $O(1)$ | `n > 0 and (n & (n - 1)) == 0` | [`04_power_of_two.py`](../../Problems/03_Bit_Manipulation/01_Easy/04_power_of_two.py) |
+| **Counting Bits** | [LC 338](https://leetcode.com/problems/counting-bits/) | $O(n)$ | $O(n)$ | `dp[i] = dp[i >> 1] + (i & 1)` | [`05_counting_bits(DP).py`](../../Problems/03_Bit_Manipulation/01_Easy/05_counting_bits(DP).py) |
 | **Power of Four** | [LC 342](https://leetcode.com/problems/power-of-four/) | $O(1)$ | $O(1)$ | Power of 2 & `(n & 0xAAAAAAAA) == 0` | [`01_bit_checks.py`](03_Usage/02_Bit_Checks/01_bit_checks.py#L94-L105) |
 | **Alternating Bits** | [LC 693](https://leetcode.com/problems/binary-number-with-alternating-bits/) | $O(1)$ | $O(1)$ | `x = n ^ (n >> 1); (x & (x+1)) == 0` | [`01_bit_checks.py`](03_Usage/02_Bit_Checks/01_bit_checks.py#L142-L155) |
-| **Single Number II** | [LC 137](https://leetcode.com/problems/single-number-ii/) | $O(32n) = O(n)$ | $O(1)$ | Bit counting modulo 3 | [`01_single_number_ii.py`](04_Problems/02_Medium/01_single_number_ii.py) |
-| **Single Number III** | [LC 260](https://leetcode.com/problems/single-number-iii/) | $O(n)$ | $O(1)$ | Diff bit bucket `(a^b) & -(a^b)` | [`02_single_number_iii.py`](04_Problems/02_Medium/02_single_number_iii.py) |
-| **Subsets (Power Set)**| [LC 78](https://leetcode.com/problems/subsets/) | $O(n \cdot 2^n)$ | $O(n \cdot 2^n)$ | Bitmask range `0 .. 2^n - 1` | [`03_subsets.py`](04_Problems/02_Medium/03_subsets.py) |
+| **Single Number II** | [LC 137](https://leetcode.com/problems/single-number-ii/) | $O(32n) = O(n)$ | $O(1)$ | Bit counting modulo 3 | [`01_single_number_ii.py`](../../Problems/03_Bit_Manipulation/02_Medium/01_single_number_ii.py) |
+| **Single Number III** | [LC 260](https://leetcode.com/problems/single-number-iii/) | $O(n)$ | $O(1)$ | Diff bit bucket `(a^b) & -(a^b)` | [`02_single_number_iii.py`](../../Problems/03_Bit_Manipulation/02_Medium/02_single_number_iii.py) |
+| **Subsets (Power Set)**| [LC 78](https://leetcode.com/problems/subsets/) | $O(n \cdot 2^n)$ | $O(n \cdot 2^n)$ | Bitmask range `0 .. 2^n - 1` | [`03_subsets.py`](../../Problems/03_Bit_Manipulation/02_Medium/03_subsets.py) |
 | **Subsets II** | [LC 90](https://leetcode.com/problems/subsets-ii/) | $O(n \log n + n \cdot 2^n)$ | $O(n \cdot 2^n)$ | Sorting & canonical tuple hashing | [`01_subset_enumeration.py`](03_Usage/01_Subset_via_Bits/01_subset_enumeration.py#L158-L178) |
-| **Sum of Two Integers**| [LC 371](https://leetcode.com/problems/sum-of-two-integers/) | $O(32) = O(1)$ | $O(1)$ | Half-adder with `0xFFFFFFFF` mask | [`04_sum_of_two_integers.py`](04_Problems/02_Medium/04_sum_of_two_integers.py) |
-| **UTF-8 Validation** | [LC 393](https://leetcode.com/problems/utf-8-validation/) | $O(n)$ | $O(1)$ | High-bit masks (`>> 7`, `>> 5`, `>> 4`) | [`05_utf8_validation.py`](04_Problems/02_Medium/05_utf8_validation.py) |
-| **Bitwise AND of Range**| [LC 201](https://leetcode.com/problems/bitwise-and-of-numbers-range/) | $O(\log n)$ | $O(1)$ | Common binary prefix: `n &= n - 1` | [`07_bitwise_and_range.py`](04_Problems/02_Medium/07_bitwise_and_range.py) |
-| **Max Word Product** | [LC 318](https://leetcode.com/problems/maximum-product-of-word-lengths/) | $O(NL + N^2)$ | $O(N)$ | 26-bit letter masks: `(m1 & m2) == 0` | [`08_maximum_product_word_lengths.py`](04_Problems/02_Medium/08_maximum_product_word_lengths.py) |
-| **Gray Code** | [LC 89](https://leetcode.com/problems/gray-code/) | $O(2^n)$ | $O(2^n)$ | Gray code formula: `i ^ (i >> 1)` | [`09_gray_code.py`](04_Problems/02_Medium/09_gray_code.py) |
-| **Divide Two Integers**| [LC 29](https://leetcode.com/problems/divide-two-integers/) | $O(\log^2 n)$ | $O(1)$ | Exponential shift: `divisor << k` | [`10_divide_two_integers.py`](04_Problems/02_Medium/10_divide_two_integers.py) |
-| **Fast Power ($x^n$)** | [LC 50](https://leetcode.com/problems/powx-n/) | $O(\log n)$ | $O(1)$ | Binary exponentiation: `n & 1`, `n >>= 1` | [`11_pow_x_n_binary_exponentiation.py`](04_Problems/02_Medium/11_pow_x_n_binary_exponentiation.py) |
+| **Sum of Two Integers**| [LC 371](https://leetcode.com/problems/sum-of-two-integers/) | $O(32) = O(1)$ | $O(1)$ | Half-adder with `0xFFFFFFFF` mask | [`04_sum_of_two_integers.py`](../../Problems/03_Bit_Manipulation/02_Medium/04_sum_of_two_integers.py) |
+| **UTF-8 Validation** | [LC 393](https://leetcode.com/problems/utf-8-validation/) | $O(n)$ | $O(1)$ | High-bit masks (`>> 7`, `>> 5`, `>> 4`) | [`05_utf8_validation.py`](../../Problems/03_Bit_Manipulation/02_Medium/05_utf8_validation.py) |
+| **Bitwise AND of Range**| [LC 201](https://leetcode.com/problems/bitwise-and-of-numbers-range/) | $O(\log n)$ | $O(1)$ | Common binary prefix: `n &= n - 1` | [`07_bitwise_and_range.py`](../../Problems/03_Bit_Manipulation/02_Medium/07_bitwise_and_range.py) |
+| **Max Word Product** | [LC 318](https://leetcode.com/problems/maximum-product-of-word-lengths/) | $O(NL + N^2)$ | $O(N)$ | 26-bit letter masks: `(m1 & m2) == 0` | [`08_maximum_product_word_lengths.py`](../../Problems/03_Bit_Manipulation/02_Medium/08_maximum_product_word_lengths.py) |
+| **Gray Code** | [LC 89](https://leetcode.com/problems/gray-code/) | $O(2^n)$ | $O(2^n)$ | Gray code formula: `i ^ (i >> 1)` | [`09_gray_code.py`](../../Problems/03_Bit_Manipulation/02_Medium/09_gray_code.py) |
+| **Divide Two Integers**| [LC 29](https://leetcode.com/problems/divide-two-integers/) | $O(\log^2 n)$ | $O(1)$ | Exponential shift: `divisor << k` | [`10_divide_two_integers.py`](../../Problems/03_Bit_Manipulation/02_Medium/10_divide_two_integers.py) |
+| **Fast Power ($x^n$)** | [LC 50](https://leetcode.com/problems/powx-n/) | $O(\log n)$ | $O(1)$ | Binary exponentiation: `n & 1`, `n >>= 1` | [`11_pow_x_n_binary_exponentiation.py`](../../Problems/03_Bit_Manipulation/02_Medium/11_pow_x_n_binary_exponentiation.py) |
 | **Subset XOR Sum** | [LC 1863](https://leetcode.com/problems/sum-of-all-subset-xor-totals/) | $O(n)$ | $O(1)$ | Bit contribution: `reduce(or_, nums) << (n-1)` | [`01_subset_enumeration.py`](03_Usage/01_Subset_via_Bits/01_subset_enumeration.py#L222-L235) |
 | **Max OR Subsets** | [LC 2044](https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/) | $O(n \cdot 2^n)$ | $O(1)$ | Precompute array OR, filter masks | [`01_subset_enumeration.py`](03_Usage/01_Subset_via_Bits/01_subset_enumeration.py#L237-L268) |
 | **Palindrome Permutation**| [LC 266](https://leetcode.com/problems/palindrome-permutation/) | $O(L)$ | $O(1)$ | Parity bit toggle & `mask.bit_count() <= 1` | [`01_bit_masking.py`](02_Patterns/02_Bit_Masking/01_bit_masking.py#L182-L198) |
-| **Max XOR Two Numbers**| [LC 421](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) | $O(30n) = O(n)$ | $O(30n)$ | 30-bit Binary Trie with opposite walk | [`06_maximum_xor_two_numbers.py`](04_Problems/02_Medium/06_maximum_xor_two_numbers.py) |
-| **Max XOR Bounded Query**| [LC 1707](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) | $O((n+q)\log M)$| $O(n \log M)$| Offline query sorting + dynamic Trie insert | [`01_reverse_bits_hard.py`](04_Problems/03_Hard/01_reverse_bits_hard.py) |
-| **Total Hamming Distance**| [LC 477](https://leetcode.com/problems/total-hamming-distance/) | $O(32n) = O(n)$ | $O(1)$ | Column-wise product: `ones * (n - ones)` | [`02_total_hamming_distance.py`](04_Problems/03_Hard/02_total_hamming_distance.py) |
+| **Max XOR Two Numbers**| [LC 421](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) | $O(30n) = O(n)$ | $O(30n)$ | 30-bit Binary Trie with opposite walk | [`06_maximum_xor_two_numbers.py`](../../Problems/03_Bit_Manipulation/02_Medium/06_maximum_xor_two_numbers.py) |
+| **Max XOR Bounded Query**| [LC 1707](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) | $O((n+q)\log M)$| $O(n \log M)$| Offline query sorting + dynamic Trie insert | [`01_reverse_bits_hard.py`](../../Problems/03_Bit_Manipulation/03_Hard/01_reverse_bits_hard.py) |
+| **Total Hamming Distance**| [LC 477](https://leetcode.com/problems/total-hamming-distance/) | $O(32n) = O(n)$ | $O(1)$ | Column-wise product: `ones * (n - ones)` | [`02_total_hamming_distance.py`](../../Problems/03_Bit_Manipulation/03_Hard/02_total_hamming_distance.py) |
 | **Subarray XOR Queries**| [LC 1310](https://leetcode.com/problems/xor-queries-of-a-subarray/) | $O(n + q)$ | $O(n)$ | Prefix XOR array: `pre[r+1] ^ pre[l]` | [`01_prefix_xor.py`](03_Usage/03_Prefix_XOR/01_prefix_xor.py#L114-L125) |
 | **Equal XOR Triplets** | [LC 1442](https://leetcode.com/problems/count-triplets-that-can-form-two-arrays-of-equal-xor/) | $O(n^2)$ | $O(n)$ | `pre[k+1] ^ pre[i] == 0` yields $k - i$ | [`01_prefix_xor.py`](03_Usage/03_Prefix_XOR/01_prefix_xor.py#L167-L194) |
-| **Wonderful Substrings**| [LC 1915](https://leetcode.com/problems/number-of-wonderful-substrings/) | $O(10n)$ | $O(2^{10})$ | 10-bit prefix parity: check `cur` & `cur^(1<<k)`| [`04_find_xor_beauty_array.py`](04_Problems/03_Hard/04_find_xor_beauty_array.py#L33-L62) |
-| **XOR Beauty of Array**| [LC 2527](https://leetcode.com/problems/find-xor-beauty-of-array/) | $O(n)$ | $O(1)$ | Symmetry reduction: simplifies to XOR all | [`04_find_xor_beauty_array.py`](04_Problems/03_Hard/04_find_xor_beauty_array.py#L65-L83) |
-| **Minimum XOR Sum DP** | [LC 1879](https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/) | $O(n \cdot 2^n)$ | $O(2^n)$ | Bitmask DP assignment: `dp[mask]` | [`03_minimum_xor_sum_assignment.py`](04_Problems/03_Hard/03_minimum_xor_sum_assignment.py) |
+| **Wonderful Substrings**| [LC 1915](https://leetcode.com/problems/number-of-wonderful-substrings/) | $O(10n)$ | $O(2^{10})$ | 10-bit prefix parity: check `cur` & `cur^(1<<k)`| [`04_find_xor_beauty_array.py`](../../Problems/03_Bit_Manipulation/03_Hard/04_find_xor_beauty_array.py#L33-L62) |
+| **XOR Beauty of Array**| [LC 2527](https://leetcode.com/problems/find-xor-beauty-of-array/) | $O(n)$ | $O(1)$ | Symmetry reduction: simplifies to XOR all | [`04_find_xor_beauty_array.py`](../../Problems/03_Bit_Manipulation/03_Hard/04_find_xor_beauty_array.py#L65-L83) |
+| **Minimum XOR Sum DP** | [LC 1879](https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/) | $O(n \cdot 2^n)$ | $O(2^n)$ | Bitmask DP assignment: `dp[mask]` | [`03_minimum_xor_sum_assignment.py`](../../Problems/03_Bit_Manipulation/03_Hard/03_minimum_xor_sum_assignment.py) |
 | **Binary Powerset Target**| Infosys SP | $O(L \cdot 2^L)$ | $O(2^L)$ | `bin()` $\to$ mask enumeration $\to$ `int(s, 2)` | [`01_binary_powerset_target.py`](05_interview/01_binary_powerset_target.py) |
 
 ---
