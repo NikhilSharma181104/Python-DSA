@@ -20,7 +20,7 @@ print(f"\nAre they all equal? {num_dec == num_bin == num_oct == num_hex}")
 
 # 2. Converting Decimal TO other bases (Returns String)
 print("\n--- Decimal to Other Bases (String Output) ---")
-n = 255
+n = 42
 print(f"Decimal {n} to Binary : {bin(n)}     (Using bin())")
 print(f"Decimal {n} to Octal  : {oct(n)}     (Using oct())")
 print(f"Decimal {n} to Hex    : {hex(n)}     (Using hex())")
@@ -35,14 +35,14 @@ print(f"Hex    : {format(n, 'x')}  (or using f-string: {n:x} / {n:X} for upperca
 print(f"Padded Binary : {n:016b} (for {n}) / {5:08b} (for 5)")
 
 # 4. Converting Strings FROM other bases TO Decimal integer
-print("\n--- String to Decimal (Using int() with base) ---")
+print("\n--- String to Decimal (Using int() result = result × base + digit with base) ---")
 str_bin = "101010"
 str_oct = "52"
 str_hex = "2A"
 
-print(f"Binary string '{str_bin}' to Int : {int(str_bin, 2)}")
-print(f"Octal string '{str_oct}' to Int  : {int(str_oct, 8)}")
-print(f"Hex string '{str_hex}' to Int    : {int(str_hex, 16)}")
+print(f"Binary string '{str_bin}' to Int : {int(str_bin, 2)}") # 101010₂ = 1×2⁵ + 0×2⁴ + 1×2³ + 0×2² + 1×2¹ + 0×2⁰ = 32+0+8+0+2+0 = 42
+print(f"Octal string '{str_oct}' to Int  : {int(str_oct, 8)}") # 52₈ = 5×8¹ + 2×8⁰ = 42
+print(f"Hex string '{str_hex}' to Int    : {int(str_hex, 16)}") #2A₁₆ = 2×16¹ + 10×16⁰ = 42 (A = 10)
 
 # 5. Negative numbers representation
 # Python bin(), oct(), hex() just append a minus sign. They DO NOT show two's complement.
