@@ -2,10 +2,7 @@
 
 ## What is it?
 
-**Prefix XOR** (also called XOR prefix sum) is analogous to prefix sum
-arrays but uses XOR instead of addition. It enables O(1) range XOR queries
-and — combined with a hash map — finds subarrays with specific XOR
-properties in O(n).
+**Prefix XOR** (also called XOR prefix sum) is analogous to prefix sum arrays but uses XOR instead of addition. It enables O(1) range XOR queries and — combined with a hash map — finds subarrays with specific XOR properties in O(n).
 
 ---
 
