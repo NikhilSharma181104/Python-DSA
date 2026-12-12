@@ -27,6 +27,13 @@ Finding whether an element exists in an array and returning its position/index.
 - **Time**: O(log n) typically
 - **Space**: O(1)
 
+### 4. Ternary Search
+- **Concept**: Divide and conquer into 3 parts using 2 midpoints (`mid1`, `mid2`)
+- **Works on**: Monotonic (sorted) arrays and unimodal arrays/functions
+- **Time**: O(log3 n)
+- **Space**: O(1) iterative, O(log n) recursive
+- **Best for**: Finding peak (maximum) or valley (minimum) in unimodal arrays and continuous functions
+
 ## Comparison
 
 | Algorithm | Time | Space | Requirement |
@@ -34,6 +41,7 @@ Finding whether an element exists in an array and returning its position/index.
 | Linear Search | O(n) | O(1) | None |
 | Binary Search | O(log n) | O(1) | Sorted array |
 | Modified BS | O(log n) | O(1) | Varies |
+| Ternary Search | O(log3 n) | O(1) | Sorted (monotonic) or unimodal |
 
 ## When to Use What?
 
@@ -54,6 +62,11 @@ Finding whether an element exists in an array and returning its position/index.
 - Search space is monotonic
 - Need O(log n) solution
 
+### Use Ternary Search when:
+- Array is unimodal (increases then decreases, or vice versa) to find peak/valley
+- Optimizing a continuous unimodal function (`f(x)`)
+- Note: For standard sorted arrays, prefer Binary Search (fewer comparisons per step)
+
 ## Key Insights
 
 **Linear Search**:
@@ -70,6 +83,11 @@ Finding whether an element exists in an array and returning its position/index.
 - Powerful for complex problems
 - Common in interviews
 - Requires understanding of BS variants
+
+**Ternary Search**:
+- Splits search space into 3 parts (`mid1`, `mid2`)
+- Fewer steps (`log3 n < log2 n`), but 2 comparisons per step makes Binary Search faster in practice for sorted arrays
+- Shines on unimodal arrays and continuous function optimization where Binary Search cannot be directly applied
 
 ## Common Patterns
 ```python
@@ -88,6 +106,33 @@ while left <= right:
         left = mid + 1
     else:
         right = mid - 1
+
+# Ternary Search (Monotonic Increasing)
+left, right = 0, len(arr) - 1
+while left <= right:
+    mid1 = left + (right - left) // 3
+    mid2 = right - (right - left) // 3
+    if arr[mid1] == target:
+        return mid1
+    if arr[mid2] == target:
+        return mid2
+    if target < arr[mid1]:
+        right = mid1 - 1
+    elif target > arr[mid2]:
+        left = mid2 + 1
+    else:
+        left, right = mid1 + 1, mid2 - 1
+
+# Ternary Search (Unimodal Peak)
+left, right = 0, len(arr) - 1
+while right - left > 2:
+    mid1 = left + (right - left) // 3
+    mid2 = right - (right - left) // 3
+    if arr[mid1] < arr[mid2]:
+        left = mid1 + 1
+    else:
+        right = mid2 - 1
+return max(range(left, right + 1), key=lambda i: arr[i])
 ```
 
 ## Interview Tips
@@ -95,6 +140,7 @@ while left <= right:
 - Binary search saves time but needs sorted data
 - Practice modified BS patterns
 - Understand when to use left < right vs left <= right
+- Use Ternary Search for unimodal arrays/functions (peak/valley), and Binary Search for sorted arrays
 
 ## Next Steps
 After searching, learn:
