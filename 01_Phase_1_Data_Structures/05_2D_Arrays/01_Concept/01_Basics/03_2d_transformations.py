@@ -40,7 +40,7 @@ def transpose(matrix):
         result.append(row)
     return result
 
-def transpose_inplace(matrix):
+def transpose_inplace_square(matrix):
     """
     In-place transpose (only for square matrix)
     Time: O(n^2), Space: O(1)
@@ -50,6 +50,19 @@ def transpose_inplace(matrix):
         for j in range(i + 1, n):
             matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
     return matrix
+
+def transpose_inplace_square(matrix):
+    """
+    In-place transpose (only for square matrix)
+    Time: O(n^2), Space: O(1)
+    """
+    m, n = len(matrix), len(matrix[0])
+    result = [[0] * m for _ in range(n)]
+
+    for i in range(m):
+        for j in range(n):
+            result[j][i] = matrix[i][j]
+    return result
 
 print_matrix(transpose(matrix), "Transpose")
 # print_matrix(transpose_inplace(matrix), "Transpose In-place")
