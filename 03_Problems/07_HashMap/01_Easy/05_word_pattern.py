@@ -25,6 +25,16 @@ def word_pattern(pattern, s):
             word_to_char[word] = ch
     return True
 
+def wordPattern(pattern, s):
+    words = s.split()
+    if len(pattern) != len(words):
+        return False
+
+    pattern1 = [words.index(word) for word in words]
+    pattern2 = [pattern.index(char) for char in pattern]
+    return pattern1 == pattern2
+        
+
 print("--- Word Pattern ---")
 print(word_pattern("abba", "dog cat cat dog"))   # True
 print(word_pattern("abba", "dog cat cat fish"))  # False
