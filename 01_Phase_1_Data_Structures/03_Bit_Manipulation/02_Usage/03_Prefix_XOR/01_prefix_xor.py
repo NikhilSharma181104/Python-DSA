@@ -48,7 +48,7 @@ def range_xor(pre: List[int], l: int, r: int) -> int:
     """
     XOR of nums[l..r] (0-indexed, inclusive) in O(1).
 
-    >>> pre = build_prefix_xor([1,3,5,7])
+    >>> pre = build_prefix_xor([1,3,5,7]) -> [0,1,2,7,0]
     >>> range_xor(pre, 0, 3)
     0
     >>> range_xor(pre, 1, 2)
@@ -157,7 +157,7 @@ def count_subarrays_xor_k(nums: List[int], k: int) -> int:
 
     for n in nums:
         xor_so_far ^= n
-        ans        += count[xor_so_far ^ k]   # prefixes that pair to give k
+        ans += count[xor_so_far ^ k]   # prefixes that pair to give k
         count[xor_so_far] += 1
 
     return ans
