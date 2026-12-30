@@ -6,7 +6,8 @@
 | ---------------------- | -------------------------------------- |
 | `01_naive_search.py`   | Brute force substring search — O(n\*m) |
 | `02_builtin_search.py` | Python's find(), index(), in operator  |
-| `03_kmp_algorithm.py`  | KMP — O(n+m) pattern matching          |
+
+> Note: Named pattern-matching algorithms (KMP, Rabin-Karp, Z-Algorithm, Boyer-Moore) are in [`02_Algorithms/`](../../02_Algorithms/00_Algorithms_Overview.md).
 
 ---
 
